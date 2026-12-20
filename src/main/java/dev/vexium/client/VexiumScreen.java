@@ -1,6 +1,7 @@
 package dev.vexium.client;
 
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 
@@ -112,16 +113,27 @@ public final class VexiumScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+
+        if (click.button() != 0) {
+            return super.mouseClicked(click, doubled);
+        }
+
         int panelWidth = Math.min(820, width - 32);
         int panelHeight = Math.min(500, height - 32);
         int left = (width - panelWidth) / 2;
         int top = (height - panelHeight) / 2;
+
         if (mouseX >= left + 12 && mouseX <= left + 178) {
             int index = (int) ((mouseY - (top + 73)) / 32);
-            if (index >= 0 && index < CATEGORIES.length) selected = index;
+            if (index >= 0 && index < CATEGORIES.length) {
+                selected = index;
+                return true;
+            }
         }
+
         if (selected == 10) {
             int contentX = left + 218;
             int contentRight = left + panelWidth - 28;
@@ -133,7 +145,8 @@ public final class VexiumScreen extends Screen {
                 return true;
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+
+        return super.mouseClicked(click, doubled);
     }
 
     @Override
