@@ -5,7 +5,9 @@ plugins {
 
 version = '0.1.0'
 group = 'dev.vexium'
-archivesBaseName = 'VexiumClient'
+base {
+    archivesName = 'VexiumClient'
+}
 
 repositories {
     mavenCentral()
